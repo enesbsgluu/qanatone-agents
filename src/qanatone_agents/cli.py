@@ -14,7 +14,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--root", default=".", help="repository root (default: current directory)")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("lint", help="check every card against the holding rules")
-    sub.add_parser("render", help="write generated/claude/agents/*.md and generated/AGENTS.md")
+    sub.add_parser("render", help="write generated/claude/agents/*.md, generated/AGENTS.md and generated/holding/authority.yaml")
     sub.add_parser("check", help="lint, then fail if generated files are out of date (CI)")
     sub.add_parser("rules", help="list lint rules")
     args = p.parse_args(argv)

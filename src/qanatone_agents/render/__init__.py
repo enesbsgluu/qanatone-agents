@@ -8,7 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from ..cards import Holding
-from . import agents_md, claude_code
+from . import agents_md, claude_code, holding_gate
 
 GENERATED = Path("generated")
 
@@ -19,6 +19,7 @@ def render_all(h: Holding) -> dict[Path, str]:
     for card in h.cards:
         files[GENERATED / "claude" / "agents" / f"{card.id}.md"] = claude_code.render(h, card)
     files[GENERATED / "AGENTS.md"] = agents_md.render(h)
+    files[GENERATED / "holding" / "authority.yaml"] = holding_gate.render(h)
     return files
 
 

@@ -71,3 +71,18 @@ def test_drift_detects_stale_missing_and_extra(tmp_path):
     }
     render.write(h)
     assert render.drift(h) == []
+
+
+def test_holding_gate_file_matches_every_card():
+    import re
+    h = load(ROOT)
+    doc = yaml.safe_load(render.render_all(h)[Path("generated/holding/authority.yaml")])
+    assert set(doc["agents"]) == {c.id for c in h.cards}
+    patterns = [re.compile(p) for p in doc["level_c_actions"]]
+    for c in h.cards:
+        a = doc["agents"][c.id]
+        assert a["actions"] == c.data["authority"]["actions"]          # same actions, same levels
+        assert a["kill_switch_owner"] in h.humans
+        for action, level in a["actions"].items():
+            if any(p.search(action) for p in patterns):
+                assert level == "C", f"{c.id}.{action}"
