@@ -59,7 +59,7 @@ Board, research and finance, marketing, product and technology, revenue operatio
 
 ## Security
 
-`generated/` has been scanned with [Kalkan](https://github.com/enesbsgluu/kalkan), a static auditor for agent instruction files (hidden instructions, exfiltration, invisible characters, over-broad permissions): 48 files, 0 findings. The scan runs locally for now; it moves into CI when Kalkan's repository is public.
+Every push is scanned in CI with [Kalkan](https://github.com/enesbsgluu/kalkan), a static auditor for agent instruction files (hidden instructions, exfiltration, invisible characters, over-broad permissions). A high or critical finding fails the build; results go to the repository's Security tab. The first scan: 48 files, 0 findings.
 
 ## Credits
 
