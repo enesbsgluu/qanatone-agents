@@ -64,3 +64,7 @@ Board, research and finance, marketing, product and technology, revenue operatio
 ## Credits
 
 The idea of keeping agent definitions as structured files with one source of truth checked in CI was inspired by [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT). No text or code was taken from it; the cards here were written from QANATONE's own holding design. See NOTICE.
+
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE). Personal, research and evaluation use is free; commercial use needs a separate licence (info@qanatone.com).
