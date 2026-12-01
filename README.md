@@ -1,13 +1,13 @@
 # qanatone-agents
 
-**Governance-first agent cards for an AI agent holding.** 37 agents in six departments, each defined by what it may read, write and do on its own, what needs a person, what it must never do, what evidence its claims need, and how its work is graded. A linter checks the holding's rules mechanically; renderers turn the cards into Claude Code subagent files and an `AGENTS.md`.
+**Governance-first agent cards for an AI agent holding.** 37 agents in six departments, each defined by what it may read, write and do on its own, what needs a person, what it must never do, what evidence its claims need, and how its work is graded. A linter checks the holding's rules mechanically. Renderers turn the cards into Claude Code subagent files, an `AGENTS.md`, and an authority file that [agent-holding](https://github.com/enesbsgluu/agent-holding)'s approval gate enforces at runtime.
 
 An agent here is defined by authority, not personality. The card is the contract; the prompt is generated from it.
 
 ```
 pip install -e ".[dev]"
 qanatone-agents lint      # check every card against the holding rules
-qanatone-agents render    # write generated/claude/agents/*.md and generated/AGENTS.md
+qanatone-agents render    # write generated/claude/agents/*.md, generated/AGENTS.md, generated/holding/authority.yaml
 qanatone-agents check     # CI: lint, then fail if generated files are out of date
 qanatone-agents rules     # list the lint rules
 ```
@@ -21,7 +21,8 @@ holding.yaml                   rules every card inherits: approval levels, red l
                                language layer, people, level-C action patterns, model tiers, build order
 schema/agent-card.schema.json  JSON Schema (2020-12) for one card
 agents/<department>/<id>.yaml  37 cards
-generated/                     rendered output, committed and checked for drift in CI
+generated/                     rendered output (Claude Code subagents, AGENTS.md, holding/authority.yaml),
+                               committed and checked for drift in CI
 src/qanatone_agents/           loader, linter, renderers, CLI
 tests/                         one broken-card test per lint rule, render and drift tests
 ```
@@ -33,6 +34,18 @@ tests/                         one broken-card test per lint rule, render and dr
 | A | The agent acts and logs it. |
 | B | The agent acts and notifies a person, who can undo it. |
 | C | Nothing happens until a person approves. Default for anything that leaves the company. |
+
+## Runtime enforcement
+
+`generated/holding/authority.yaml` carries each agent's actions and levels, whom it reports to, where it escalates, who owns its off switch, and its token budget, in the format of agent-holding's `AuthorityGate`. agent-holding keeps a copy taken at a recorded commit, with its SHA-256, and tests all 72 actions (44 A, 10 B, 18 C) by behaviour:
+
+- a C action does not run until a person approves it, and never runs after a rejection;
+- B runs and notifies;
+- A runs silently;
+- an action that is not on a card is denied;
+- first-month mode queues everything.
+
+The gate enforces the levels and default-deny. The `never` lists, evidence rules, eval rubrics and shadow mode are written in prose for the model and for reviewers; no gate enforces them.
 
 ## Lint rules
 
