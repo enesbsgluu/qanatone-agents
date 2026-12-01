@@ -16,7 +16,7 @@ authority:
   writes:
   - calendar.holds
   actions:
-    propose_slot: B
+    propose_slot: C
     confirm_booking: C
     add_to_waiting_list: A
   never:

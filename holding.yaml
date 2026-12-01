@@ -61,3 +61,28 @@ build_phases:
   6: Accounting checks and cash flow
   7: Research and trade intelligence
   8: Management board agents (CFO, CMO, CTO, COO)
+
+# People. Every chain of command, every escalation and every off switch ends at one of them.
+humans:
+  human_owner: Company owner. Approves level C actions that commit the company and owns the board.
+  human_ops: Operations lead. Owns day-to-day agents, handoffs and shadow-mode corrections.
+  human_legal: Legal and compliance contact. Receives anything touching contracts or personal data.
+
+# Action names that commit the company or act outside it. The linter requires level C for any
+# action whose name matches one of these patterns (red line commitments-are-c).
+level_c_actions:
+  - '^send_'
+  - '^confirm_'
+  - '^post_'
+  - '^launch_'
+  - '^start_'
+  - '^propose_'
+  - '^merge_'
+  - '^raise_budget$'
+  - '^roll_back_sent_'
+
+# Claude Code model alias for each card's model tier.
+model_tiers:
+  fast: haiku
+  balanced: sonnet
+  deep: opus

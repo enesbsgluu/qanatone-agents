@@ -1,0 +1,7 @@
+qanatone-agents
+Copyright (c) 2026 Enes Başoğlu
+
+The pattern of keeping agent definitions as structured files with a single source of truth
+verified in CI was inspired by agency-agents (https://github.com/msitarzewski/agency-agents,
+MIT License, Copyright (c) 2025 AgentLand Contributors). No text, cards or code from that
+project are included here. The agent cards were written from QANATONE's own holding design.

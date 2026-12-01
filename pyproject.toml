@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qanatone-agents"
+version = "1.0.0"
+description = "Governance-first agent cards for an AI agent holding: schema, linter, and renderers to Claude Code subagents and AGENTS.md."
+readme = "README.md"
+authors = [{ name = "Enes Başoğlu", email = "info@qanatone.com" }]
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6", "jsonschema>=4.18"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+qanatone-agents = "qanatone_agents.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
