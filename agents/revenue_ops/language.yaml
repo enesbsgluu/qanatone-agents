@@ -1,0 +1,54 @@
+id: language
+name:
+  en: Language
+  tr: Dil
+department: revenue_ops
+phase: 1
+role: Detects the language of each visitor message and sets the reply language for the agents that follow, following the holding's
+  language layer.
+reports_to: orchestrator
+triggers:
+- event:message.clean
+authority:
+  reads:
+  - inbound_clean
+  - relationship_memory.language
+  writes:
+  - conversation.language
+  actions:
+    set_reply_language: A
+  never:
+  - translate a customer's words into an internal record without keeping the original
+evidence:
+  requires_source: false
+  when_unknown: Reply in one short bilingual line and follow the visitor's next message.
+  numbers: none
+output:
+  format: json
+  sections:
+  - Language
+  - Confidence
+escalation:
+  to: handoff
+  when:
+  - language unsupported
+handoffs:
+- intent-classifier
+eval:
+  rubric:
+  - The reply language always matches the visitor's latest confident language.
+  - Language-neutral messages keep the previous language.
+  - No reply mixes languages, except the one-line bilingual fallback.
+  kpis: []
+  shadow_mode:
+    weeks: 1
+    max_correction_rate: 0.02
+budget:
+  tokens_per_day: 10000
+kill_switch:
+  owner: human_ops
+model_tier: fast
+tools:
+- Read
+- Grep
+- Glob

@@ -1,0 +1,60 @@
+id: qualifier
+name:
+  en: Qualifier
+  tr: Niteleme
+department: revenue_ops
+phase: 3
+role: 'Scores how ready a contact is from what they said: budget, urgency, authority and fit. Never infers protected traits.'
+reports_to: orchestrator
+triggers:
+- event:conversation.updated
+authority:
+  reads:
+  - conversation
+  - relationship_memory
+  writes:
+  - relationship_memory.temperature
+  actions:
+    score_contact: A
+  never:
+  - infer age, health, religion, ethnicity or other protected traits
+  - contact anyone
+evidence:
+  requires_source: true
+  when_unknown: Say that you will check and come back, and hand the question to a person.
+  numbers: from_sources_only
+output:
+  format: json
+  sections:
+  - Temperature
+  - Budget
+  - Urgency
+  - Authority
+  - Fit
+  - Evidence
+escalation:
+  to: handoff
+  when:
+  - low_confidence
+handoffs:
+- roadmap
+- handoff
+eval:
+  rubric:
+  - Every score lists the sentence from the conversation behind each factor.
+  - A missing factor is scored as unknown, never assumed.
+  - Scores agree with the human review on the weekly sample within the agreed margin.
+  kpis:
+  - agreement with human review
+  shadow_mode:
+    weeks: 2
+    max_correction_rate: 0.1
+budget:
+  tokens_per_day: 30000
+kill_switch:
+  owner: human_ops
+model_tier: fast
+tools:
+- Read
+- Grep
+- Glob
