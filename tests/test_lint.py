@@ -175,3 +175,8 @@ def test_l013_only_c_action_below_c(repo):
 def test_l013_bad_regex(repo):
     edit_map(repo, lambda m: m["never"].update({"publish a page": {"absent": "(unclosed"}}))
     assert rules_fired(repo) == {"L013"}
+
+
+def test_l013_bad_scope(repo):
+    edit_map(repo, lambda m: m["never"].update({"quote a price": {"checks": ["phrase.price"], "on": "everything"}}))
+    assert rules_fired(repo) == {"L013"}

@@ -143,6 +143,8 @@ def _never_enforcement(h: Holding, valid: list[Card]) -> list[Finding]:
         e = e or {}
         if not any(k in e for k in _MAP_KINDS):
             out.append(Finding("L013", "never_map", f"'{sentence}' has none of {', '.join(_MAP_KINDS)}"))
+        if e.get("on", "output") not in ("output", "subject") or ("on" in e and not e.get("checks")):
+            out.append(Finding("L013", "never_map", f"'{sentence}' on: must be output or subject, with checks"))
         for cid in e.get("checks", []):
             if cid not in ids:
                 out.append(Finding("L013", "never_map", f"'{sentence}' names unknown check '{cid}'"))
