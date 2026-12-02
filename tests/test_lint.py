@@ -37,9 +37,9 @@ def test_real_cards_are_clean():
     assert findings == [], "\n".join(map(str, findings))
 
 
-def test_there_are_37_cards_in_six_departments():
+def test_there_are_39_cards_in_six_departments():
     h = load(ROOT)
-    assert len(h.cards) == 37
+    assert len(h.cards) == 39
     assert {c.department for c in h.cards} == set(h.rules["departments"])
 
 

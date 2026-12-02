@@ -29,6 +29,17 @@ agents:
     actions:
       publish_check_report: A
     budget_tokens: 60000
+  ad-copywriter:
+    role: Writes headline and primary-text variants for one ad set from an approved brief. Each variant targets one named behaviour mechanism; a person approves the set before anything reaches an ad platform.
+    department: marketing
+    reports_to: orchestrator
+    escalates_to: human_ops
+    kill_switch_owner: human_ops
+    actions:
+      draft_ad_variants: A
+      propose_ad_set: C
+      submit_for_brand_check: A
+    budget_tokens: 100000
   archivist:
     role: Keeps records organised and searchable, archives finished tasks and summarises old threads without losing their sources.
     department: corporate
@@ -141,6 +152,17 @@ agents:
       confirm_deletion: C
       create_deletion_task: A
     budget_tokens: 20000
+  content-writer:
+    role: Writes web articles and GEO answer blocks from an approved brief and the sources attached to it. Every draft names its channel, the human behaviour it targets and the scarcity it serves, and every claim cites a given source.
+    department: marketing
+    reports_to: orchestrator
+    escalates_to: human_ops
+    kill_switch_owner: human_ops
+    actions:
+      draft_content: A
+      propose_publication: C
+      submit_for_brand_check: A
+    budget_tokens: 150000
   coo:
     role: 'Finds process bottlenecks: unanswered requests, overdue tasks, handoffs that stalled. Publishes a daily bottleneck report.'
     department: board

@@ -63,7 +63,9 @@ Reply in the language of the visitor's latest message, never the interface's or 
 | Agent | Phase | Reports to | Model | Needs a person (C) | File |
 |---|---|---|---|---|---|
 | Brand guard | 1 | orchestrator | haiku | - | [claude/agents/brand-guard.md](claude/agents/brand-guard.md) |
+| Ad copywriter | 5 | orchestrator | sonnet | `propose_ad_set` | [claude/agents/ad-copywriter.md](claude/agents/ad-copywriter.md) |
 | Campaign analyst | 5 | orchestrator | sonnet | - | [claude/agents/campaign-analyst.md](claude/agents/campaign-analyst.md) |
+| Content writer | 5 | orchestrator | opus | `propose_publication` | [claude/agents/content-writer.md](claude/agents/content-writer.md) |
 | GEO specialist | 5 | orchestrator | sonnet | `propose_answer_block` | [claude/agents/geo-specialist.md](claude/agents/geo-specialist.md) |
 | Scenario writer | 5 | orchestrator | opus | `launch_scenario` | [claude/agents/scenario-writer.md](claude/agents/scenario-writer.md) |
 | SEO specialist | 5 | orchestrator | sonnet | `propose_page_change` | [claude/agents/seo-specialist.md](claude/agents/seo-specialist.md) |

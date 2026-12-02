@@ -1,6 +1,6 @@
 # qanatone-agents
 
-**Governance-first agent cards for an AI agent holding.** 37 agents in six departments, each defined by what it may read, write and do on its own, what needs a person, what it must never do, what evidence its claims need, and how its work is graded. A linter checks the holding's rules mechanically. Renderers turn the cards into Claude Code subagent files, an `AGENTS.md`, and an authority file that [agent-holding](https://github.com/enesbsgluu/agent-holding)'s approval gate enforces at runtime.
+**Governance-first agent cards for an AI agent holding.** 39 agents in six departments, each defined by what it may read, write and do on its own, what needs a person, what it must never do, what evidence its claims need, and how its work is graded. A linter checks the holding's rules mechanically. Renderers turn the cards into Claude Code subagent files, an `AGENTS.md`, and an authority file that [agent-holding](https://github.com/enesbsgluu/agent-holding)'s approval gate enforces at runtime.
 
 An agent here is defined by authority, not personality. The card is the contract; the prompt is generated from it.
 
@@ -20,7 +20,7 @@ To use the agents in Claude Code, copy `generated/claude/agents/*.md` into your 
 holding.yaml                   rules every card inherits: approval levels, red lines, memory tiers,
                                language layer, people, level-C action patterns, model tiers, build order
 schema/agent-card.schema.json  JSON Schema (2020-12) for one card
-agents/<department>/<id>.yaml  37 cards
+agents/<department>/<id>.yaml  39 cards
 generated/                     rendered output (Claude Code subagents, AGENTS.md, holding/authority.yaml and runtime.yaml),
                                committed and checked for drift in CI
 src/qanatone_agents/           loader, linter, renderers, CLI
@@ -54,9 +54,11 @@ matching action (`absent`; the gate denies anything not on the card), a matching
 marked `review` with the reason. Lint rule L013 fails a card whose `never` sentence has no entry, an entry naming an
 unknown check, or a card that carries an action its own `never` list rules out.
 
-Coverage on 2026-12-02, over the 99 `never` items on the 37 cards: 78 enforced by code, 6 partly by code and partly
-by review, 1 waiting for a planned check, 14 left to review (calendar and price-policy lookups, thresholds and ledgers
-the runtime does not hold yet, judgements such as "advice versus information"). The figure is reported, not a target.
+Coverage on 2026-12-02, over the 116 `never` items on the 39 cards: 86 enforced by code, 7 partly by code and partly
+by review, 8 waiting for a planned check (the marketing checks: myths, ad label, sourced scarcity and social proof,
+real-person likeness, mechanism ids), 15 left to review (calendar and price-policy lookups, thresholds and ledgers the
+runtime does not hold yet, judgements such as "advice versus information" or a vulnerable audience). The figure is
+reported, not a target.
 
 ## Lint rules
 

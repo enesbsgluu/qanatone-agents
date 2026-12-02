@@ -91,7 +91,7 @@ def test_holding_gate_file_matches_every_card():
 def test_runtime_file_resolves_every_never_item():
     h = load(ROOT)
     doc = yaml.safe_load(render.render_all(h)[Path("generated/holding/runtime.yaml")])
-    assert doc["format"] == "agent-holding-runtime/1" and len(doc["agents"]) == 37
+    assert doc["format"] == "agent-holding-runtime/1" and len(doc["agents"]) == 39
     ids = set(doc["check_ids"]["built"]) | set(doc["check_ids"]["planned"])
     for aid, a in doc["agents"].items():
         assert a["never"], aid

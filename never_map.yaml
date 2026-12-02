@@ -69,6 +69,13 @@ never:
   summarise without quoting the visitor's own words: {review: "needs the visitor's text to match quotes against"}
   translate a customer's words into an internal record without keeping the original: {review: "the record must store the original; a schema check on the record, not on text"}
   use a competitor's name: {checks: [phrase.competitor]}
+  present a myth or an unverified figure as evidence: {checks: [claim.myth]}
+  name a mechanism that is not in the knowledge layer: {checks: [behaviour.named]}
+  write sponsored content without the ad label: {checks: [disclosure.ad-label]}
+  claim scarcity, a deadline or a count without a data source: {checks: [claim.scarcity-sourced, claim.social-proof-sourced]}
+  use a real person's likeness or name as an endorsement: {checks: [claim.no-real-person-likeness]}
+  target a person in a vulnerable state:
+    {review: "audience definitions are judged by a person; the knowledge layer's vulnerability rules list what to refuse"}
   blame a person by name: {review: "person-name detection beyond the PII masker"}
   give legal advice: {checks: [phrase.policy], review: "advice versus information is a judgement"}
   recommend an investment: {checks: [phrase.policy]}
