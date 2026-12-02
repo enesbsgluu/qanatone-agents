@@ -7,7 +7,7 @@ An agent here is defined by authority, not personality. The card is the contract
 ```
 pip install -e ".[dev]"
 qanatone-agents lint      # check every card against the holding rules
-qanatone-agents render    # write generated/claude/agents/*.md, generated/AGENTS.md, generated/holding/authority.yaml
+qanatone-agents render    # write generated/claude/agents/*.md, generated/AGENTS.md, generated/holding/{authority,runtime}.yaml
 qanatone-agents check     # CI: lint, then fail if generated files are out of date
 qanatone-agents rules     # list the lint rules
 ```
@@ -21,7 +21,7 @@ holding.yaml                   rules every card inherits: approval levels, red l
                                language layer, people, level-C action patterns, model tiers, build order
 schema/agent-card.schema.json  JSON Schema (2020-12) for one card
 agents/<department>/<id>.yaml  37 cards
-generated/                     rendered output (Claude Code subagents, AGENTS.md, holding/authority.yaml),
+generated/                     rendered output (Claude Code subagents, AGENTS.md, holding/authority.yaml and runtime.yaml),
                                committed and checked for drift in CI
 src/qanatone_agents/           loader, linter, renderers, CLI
 tests/                         one broken-card test per lint rule, render and drift tests
@@ -45,7 +45,18 @@ tests/                         one broken-card test per lint rule, render and dr
 - an action that is not on a card is denied;
 - first-month mode queues everything.
 
-The gate enforces the levels and default-deny. The `never` lists, evidence rules, eval rubrics and shadow mode are written in prose for the model and for reviewers; no gate enforces them.
+The gate enforces the levels and default-deny.
+
+`never_map.yaml` says how each `never` sentence is enforced, and `generated/holding/runtime.yaml` carries every card with
+that resolution, for agent-holding's general runtime (its `docs/RUNTIME.md`). Three kinds: the card may not carry a
+matching action (`absent`; the gate denies anything not on the card), a matching action may exist only at level C
+(`only_c`), or a mechanical check in agent-holding runs on the agent's output (`checks`). What code cannot judge is
+marked `review` with the reason. Lint rule L013 fails a card whose `never` sentence has no entry, an entry naming an
+unknown check, or a card that carries an action its own `never` list rules out.
+
+Coverage on 2026-12-02, over the 99 `never` items on the 37 cards: 78 enforced by code, 6 partly by code and partly
+by review, 1 waiting for a planned check, 14 left to review (calendar and price-policy lookups, thresholds and ledgers
+the runtime does not hold yet, judgements such as "advice versus information"). The figure is reported, not a target.
 
 ## Lint rules
 
@@ -63,6 +74,7 @@ The gate enforces the levels and default-deny. The `never` lists, evidence rules
 | L010 | The chain of command has no cycle and ends at a person |
 | L011 | File-editing tools go only to agents that write something |
 | L012 | An agent never hands off to itself |
+| L013 | Every `never` item has an enforcement in `never_map.yaml`; the card carries no action its `never` list rules out; check ids exist |
 
 Each rule has a test that breaks a copy of the real cards in exactly one way and asserts that only that rule fires. When the linter first ran on the 37 hand-written cards it found two real problems: the orchestrator's `event:*` trigger was outside the schema's pattern, and the booking agent could propose meeting times to a customer at level B, although the holding's own red line makes date commitments level C. Both cards were corrected.
 

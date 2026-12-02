@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture()
 def repo(tmp_path: Path) -> Path:
-    for name in ("holding.yaml", "schema", "agents"):
+    for name in ("holding.yaml", "never_map.yaml", "schema", "agents"):
         src = ROOT / name
         (shutil.copytree if src.is_dir() else shutil.copy)(src, tmp_path / name)
     return tmp_path
@@ -89,7 +89,9 @@ def test_l007_commitment_below_c(repo, action):
     card = {"send_reply": "revenue_ops/greeter.yaml", "confirm_booking": "revenue_ops/booking.yaml",
             "post_public_reply": "revenue_ops/comment-watcher.yaml", "raise_budget": "corporate/budget-guard.yaml"}[action]
     edit(repo, card, lambda d: d["authority"]["actions"].update({action: "B"}))
-    assert rules_fired(repo) == {"L007"}
+    fired = rules_fired(repo)
+    # L013 may fire too: where a card's never list also says "only with approval" (only_c), two guards catch it
+    assert "L007" in fired and fired <= {"L007", "L013"}
 
 
 def test_l007_lookalike_name_is_not_a_commitment(repo):
@@ -135,3 +137,41 @@ def test_l012_self_handoff(repo):
 def test_every_rule_has_a_test():
     tested = {name.split("_")[1].upper() for name in globals() if name.startswith("test_l0")}
     assert tested == set(RULES)
+
+
+def edit_map(repo: Path, fn) -> None:
+    path = repo / "never_map.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    fn(data)
+    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+def test_l013_never_item_without_enforcement(repo):
+    edit(repo, "revenue_ops/qualifier.yaml", lambda d: d["authority"]["never"].append("sell the office chairs"))
+    assert rules_fired(repo) == {"L013"}
+
+
+def test_l013_entry_with_no_kind(repo):
+    edit_map(repo, lambda m: m["never"].update({"quote a price": {}}))
+    assert rules_fired(repo) == {"L013"}
+
+
+def test_l013_unknown_check_id(repo):
+    edit_map(repo, lambda m: m["never"].update({"quote a price": {"checks": ["phrase.prize"]}}))
+    assert rules_fired(repo) == {"L013"}
+
+
+def test_l013_absent_action_is_on_the_card(repo):
+    # brand-guard never rewrites text; giving it a rewrite action must fail
+    edit(repo, "marketing/brand-guard.yaml", lambda d: d["authority"]["actions"].update(rewrite_text="A"))
+    assert rules_fired(repo) == {"L013"}
+
+
+def test_l013_only_c_action_below_c(repo):
+    edit(repo, "corporate/budget-guard.yaml", lambda d: d["authority"]["actions"].update(raise_budget="B"))
+    assert "L013" in rules_fired(repo)
+
+
+def test_l013_bad_regex(repo):
+    edit_map(repo, lambda m: m["never"].update({"publish a page": {"absent": "(unclosed"}}))
+    assert rules_fired(repo) == {"L013"}

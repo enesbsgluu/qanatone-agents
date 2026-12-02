@@ -56,7 +56,7 @@ def test_agents_md_lists_every_agent_and_level_c_action():
 
 
 def test_drift_detects_stale_missing_and_extra(tmp_path):
-    for name in ("holding.yaml", "schema", "agents", "generated"):
+    for name in ("holding.yaml", "never_map.yaml", "schema", "agents", "generated"):
         src = ROOT / name
         (shutil.copytree if src.is_dir() else shutil.copy)(src, tmp_path / name)
     h = load(tmp_path)
@@ -86,3 +86,16 @@ def test_holding_gate_file_matches_every_card():
         for action, level in a["actions"].items():
             if any(p.search(action) for p in patterns):
                 assert level == "C", f"{c.id}.{action}"
+
+
+def test_runtime_file_resolves_every_never_item():
+    h = load(ROOT)
+    doc = yaml.safe_load(render.render_all(h)[Path("generated/holding/runtime.yaml")])
+    assert doc["format"] == "agent-holding-runtime/1" and len(doc["agents"]) == 37
+    ids = set(doc["check_ids"]["built"]) | set(doc["check_ids"]["planned"])
+    for aid, a in doc["agents"].items():
+        assert a["never"], aid
+        for item in a["never"]:
+            assert {"absent", "only_c", "checks", "review"} & set(item), f"{aid}: {item['text']}"
+            assert set(item.get("checks", [])) <= ids, f"{aid}: {item['text']}"
+        assert a["output"]["format"] and a["model_tier"] and a["kill_switch_owner"] in doc["humans"]

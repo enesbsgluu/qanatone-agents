@@ -28,6 +28,7 @@ class Holding:
     rules: dict
     schema: dict
     cards: list[Card]
+    never_map: dict = None  # never_map.yaml: how each `never` sentence is enforced (lint L013)
 
     @property
     def humans(self) -> dict:
@@ -50,4 +51,6 @@ def load(root: Path | str = ".") -> Holding:
     rules = _read_yaml(root / "holding.yaml")
     schema = json.loads((root / "schema" / "agent-card.schema.json").read_text(encoding="utf-8"))
     cards = [Card(p, _read_yaml(p)) for p in sorted((root / "agents").glob("*/*.yaml"))]
-    return Holding(root=root, rules=rules, schema=schema, cards=cards)
+    nm_path = root / "never_map.yaml"
+    never_map = _read_yaml(nm_path) if nm_path.exists() else {}
+    return Holding(root=root, rules=rules, schema=schema, cards=cards, never_map=never_map)
