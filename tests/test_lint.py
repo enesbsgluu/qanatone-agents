@@ -178,5 +178,5 @@ def test_l013_bad_regex(repo):
 
 
 def test_l013_bad_scope(repo):
-    edit_map(repo, lambda m: m["never"].update({"quote a price": {"checks": ["phrase.price"], "on": "everything"}}))
+    edit_map(repo, lambda m: m["never"].update({"quote a price": {"checks": ["phrase.price"], "scope": "everything"}}))
     assert rules_fired(repo) == {"L013"}

@@ -33,7 +33,7 @@ def _never(card: dict, entries: dict) -> list[dict]:
                 item[kind] = e[kind]
         if e.get("checks"):
             item["checks"] = list(e["checks"])
-            item["on"] = e.get("on", "output")
+            item["scope"] = e.get("scope", "output")
         if e.get("review"):
             item["review"] = _one_line(e["review"])
         out.append(item)
