@@ -54,9 +54,8 @@ matching action (`absent`; the gate denies anything not on the card), a matching
 marked `review` with the reason. Lint rule L013 fails a card whose `never` sentence has no entry, an entry naming an
 unknown check, or a card that carries an action its own `never` list rules out.
 
-Coverage on 2026-12-02, over the 116 `never` items on the 39 cards: 86 enforced by code, 7 partly by code and partly
-by review, 8 waiting for a planned check (the marketing checks: myths, ad label, sourced scarcity and social proof,
-real-person likeness, mechanism ids), 15 left to review (calendar and price-policy lookups, thresholds and ledgers the
+Coverage on 2026-12-02, over the 116 `never` items on the 39 cards: 92 enforced by code, 7 partly by code and partly
+by review, 2 waiting for a planned check (the 10-day reference price behind a discount), 15 left to review (calendar and price-policy lookups, thresholds and ledgers the
 runtime does not hold yet, judgements such as "advice versus information" or a vulnerable audience). The figure is
 reported, not a target.
 
