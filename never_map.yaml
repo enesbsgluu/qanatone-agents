@@ -17,9 +17,10 @@ check_ids:
   built: [evidence.citations, evidence.numbers, data.pii, phrase.commitment, phrase.price, phrase.guarantee,
           phrase.policy, phrase.competitor, phrase.brand, shape.sections, shape.word-range, lang.match,
           behaviour.named, claim.myth, disclosure.ad-label, claim.scarcity-sourced, claim.social-proof-sourced,
-          claim.no-real-person-likeness]
-  planned: [behaviour.evidence, disclosure.ai, claim.discount-reference, claim.no-unsourced-title,
-            claim.green-sourced, claim.influencer-conduct, claim.health-information-only, phrase.engagement-bait]
+          claim.no-real-person-likeness,
+          behaviour.evidence, disclosure.ai, claim.discount-reference, claim.no-unsourced-title,
+          claim.green-sourced, claim.influencer-conduct, claim.health-information-only, phrase.engagement-bait]
+  planned: []
 
 never:
   # --- outward contact: the card has no action that reaches a customer or the public
